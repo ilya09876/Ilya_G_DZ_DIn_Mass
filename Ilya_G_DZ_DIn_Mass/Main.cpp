@@ -1,120 +1,14 @@
 #include <iostream>
 #include <Windows.h>
 
-void SetMemory(int*& ptr, int& size)
+int Plus(int a, int b)
 {
-	if (ptr != nullptr)
-	{
-		delete[] ptr;
-	}
-	ptr = new int[size] {};
+	return a + b;
 }
 
-void FillArray(int*& ptr, int& size)
+int Minus(int a, int b)
 {
-	for (int i = 0; i < size; i++)
-	{
-		ptr[i] = rand() % 101 - 50;
-	}
-}
-
-void PrintArray(int*& ptr, int& size)
-{
-	for (size_t i = 0; i < size; i++)
-	{
-		std::cout << ptr[i] << " ";
-	}
-	std::cout << "\n";
-}
-
-void DelArray(int*& ptr)
-{
-	if (ptr == nullptr)
-	{
-		return;
-	}
-	delete[] ptr;
-	ptr = nullptr;
-}
-
-void AddToEndArray(int*& ptr, int& size, int& element)
-{
-	int* temp = new int[size + 1] {};
-
-	for (size_t i = 0; i < size; i++)
-	{
-		temp[i] = ptr[i];
-	}
-
-	temp[size] = element;
-
-	delete[] ptr;
-
-	ptr = temp;
-
-	temp = nullptr;
-
-	size++;
-}
-
-void InsertToArray(int*& ptr, int& size, int& index, int& element)
-{
-	if (index < 0 || index > size)
-	{
-		return;
-	}
-
-	int* temp = new int[size + 1] {};
-
-	for (int i = 0; i < index; i++)
-	{
-		temp[i] = ptr[i];
-	}
-
-	temp[index] = element;
-
-	for (int i = index; i < size; i++)
-	{
-		temp[i + 1] = ptr[i];
-	}
-
-	delete[] ptr;
-	ptr = temp;
-	temp = nullptr;
-	size++;
-}
-
-void DelFromArray(int*& ptr, int& size, int& index)
-{
-	if (ptr == nullptr || size <= 0 || index < 0 || index >= size)
-	{
-		return;
-	}
-
-	if (size == 1)
-	{
-		delete[] ptr;
-		ptr = nullptr;
-		size = 0;
-		return;
-	}
-
-	int* temp = new int[size - 1] {};
-
-	for (int i = 0; i < index; i++)
-	{
-		temp[i] = ptr[i];
-	}
-
-	for (int i = index + 1; i < size; i++)
-	{
-		temp[i - 1] = ptr[i];
-	}
-
-	delete[] ptr;
-	ptr = temp;
-	temp = nullptr;
-	size--;
+	return a - b;
 }
 
 int main()
@@ -122,27 +16,13 @@ int main()
 	SetConsoleCP(CP_UTF8);
 	SetConsoleOutputCP(CP_UTF8);
 
-	int size = 5;
-	int* ptr = nullptr;
-	int element = 10;
-	int index = 3;
+	//тип_возврата(*имя_массива[размер])(типы_параметров) = { функция_1, функция_2, ... };
 
-	SetMemory(ptr, size);
+	int (*funcs[2])(int, int) = { Plus, Minus };
 
-	FillArray(ptr, size);
-	PrintArray(ptr, size);
+	std::cout << "Plus: " << funcs[0](5, 3) << "\n";
 
-	AddToEndArray(ptr, size, element);
-	PrintArray(ptr, size);
-
-	InsertToArray(ptr, size, index, element);
-	PrintArray(ptr, size);
-
-	DelFromArray(ptr, size, index);
-	PrintArray(ptr, size);
-
-	DelArray(ptr);
-
+	std::cout << "Minus: " << funcs[1](5, 3) << "\n";
 
 	return 0;
 }
